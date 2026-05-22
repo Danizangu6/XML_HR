@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>XML Recursos Humanos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f8;
+            color: #222;
+        }
+
+        header {
+            background-color: #143d59;
+            color: white;
+            padding: 24px 32px;
+        }
+
+        nav {
+            margin-top: 16px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: bold;
+        }
+
+        main {
+            padding: 32px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 24px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e9eef3;
+        }
+
+        .ok {
+            color: green;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+
+        code {
+            background-color: #eef1f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>XML Recursos Humanos</h1>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/validacion">Validación</a>
+        <a href="/regiones">Regiones</a>
+        <a href="/paises">Países</a>
+        <a href="/ubicaciones">Ubicaciones</a>
+        <a href="/cargos">Cargos</a>
+        <a href="/departamentos">Departamentos</a>
+        <a href="/empleados">Empleados</a>
+        <a href="/historial">Historial</a>
+        <a href="/datos">Datos completos</a>
+        <a href="/consultas">Consultas XPath</a>
+    </nav>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

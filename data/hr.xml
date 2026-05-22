@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<recursos_humanos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="hr.xsd">
+
+  <regions>
+    <region region_id="1">
+      <region_name>Europe</region_name>
+    </region>
+
+    <region region_id="2">
+      <region_name>Americas</region_name>
+    </region>
+
+    <region region_id="3">
+      <region_name>Asia</region_name>
+    </region>
+  </regions>
+
+  <countries>
+    <country country_id="US">
+      <country_name>United States of America</country_name>
+      <region_id>2</region_id>
+    </country>
+
+    <country country_id="UK">
+      <country_name>United Kingdom</country_name>
+      <region_id>1</region_id>
+    </country>
+
+    <country country_id="JP">
+      <country_name>Japan</country_name>
+      <region_id>3</region_id>
+    </country>
+  </countries>
+
+  <locations>
+    <location location_id="1700">
+      <street_address>2004 Charade Rd</street_address>
+      <postal_code>98199</postal_code>
+      <city>Seattle</city>
+      <state_province>Washington</state_province>
+      <country_id>US</country_id>
+    </location>
+
+    <location location_id="1800">
+      <street_address>147 Spadina Ave</street_address>
+      <postal_code>SW1A 1AA</postal_code>
+      <city>London</city>
+      <state_province>England</state_province>
+      <country_id>UK</country_id>
+    </location>
+
+    <location location_id="2400">
+      <street_address>2017 Shinjuku Center</street_address>
+      <postal_code>160-0023</postal_code>
+      <city>Tokyo</city>
+      <state_province>Tokyo Prefecture</state_province>
+      <country_id>JP</country_id>
+    </location>
+  </locations>
+
+  <jobs>
+    <job job_id="AD_PRES">
+      <job_title>President</job_title>
+      <min_salary>20080</min_salary>
+      <max_salary>40000</max_salary>
+    </job>
+
+    <job job_id="IT_PROG">
+      <job_title>Programmer</job_title>
+      <min_salary>4000</min_salary>
+      <max_salary>10000</max_salary>
+    </job>
+
+    <job job_id="FI_MGR">
+      <job_title>Finance Manager</job_title>
+      <min_salary>8200</min_salary>
+      <max_salary>16000</max_salary>
+    </job>
+  </jobs>
+
+  <departments>
+    <department department_id="90">
+      <department_name>Executive</department_name>
+      <manager_id>100</manager_id>
+      <location_id>1700</location_id>
+    </department>
+
+    <department department_id="60">
+      <department_name>IT</department_name>
+      <manager_id>103</manager_id>
+      <location_id>1700</location_id>
+    </department>
+
+    <department department_id="100">
+      <department_name>Finance</department_name>
+      <manager_id>108</manager_id>
+      <location_id>1800</location_id>
+    </department>
+  </departments>
+
+  <employees>
+    <employee employee_id="100">
+      <first_name>Steven</first_name>
+      <last_name>King</last_name>
+      <email>SKING</email>
+      <phone_number>515.123.4567</phone_number>
+      <hire_date>2003-06-17</hire_date>
+      <job_id>AD_PRES</job_id>
+      <salary>24000</salary>
+      <commission_pct>0</commission_pct>
+      <department_id>90</department_id>
+    </employee>
+
+    <employee employee_id="103">
+      <first_name>Alexander</first_name>
+      <last_name>Hunold</last_name>
+      <email>AHUNOLD</email>
+      <phone_number>590.423.4567</phone_number>
+      <hire_date>2006-01-03</hire_date>
+      <job_id>IT_PROG</job_id>
+      <salary>9000</salary>
+      <commission_pct>0</commission_pct>
+      <manager_id>100</manager_id>
+      <department_id>60</department_id>
+    </employee>
+
+    <employee employee_id="108">
+      <first_name>Nancy</first_name>
+      <last_name>Greenberg</last_name>
+      <email>NGREENBE</email>
+      <phone_number>515.124.4569</phone_number>
+      <hire_date>2002-08-17</hire_date>
+      <job_id>FI_MGR</job_id>
+      <salary>12008</salary>
+      <commission_pct>0</commission_pct>
+      <manager_id>100</manager_id>
+      <department_id>100</department_id>
+    </employee>
+  </employees>
+
+  <job_history>
+    <history>
+      <employee_id>103</employee_id>
+      <start_date>2001-01-13</start_date>
+      <end_date>2006-01-02</end_date>
+      <job_id>IT_PROG</job_id>
+      <department_id>60</department_id>
+    </history>
+
+    <history>
+      <employee_id>108</employee_id>
+      <start_date>1998-03-24</start_date>
+      <end_date>2002-08-16</end_date>
+      <job_id>FI_MGR</job_id>
+      <department_id>100</department_id>
+    </history>
+
+    <history>
+      <employee_id>100</employee_id>
+      <start_date>1997-09-21</start_date>
+      <end_date>2003-06-16</end_date>
+      <job_id>AD_PRES</job_id>
+      <department_id>90</department_id>
+    </history>
+  </job_history>
+
+</recursos_humanos>

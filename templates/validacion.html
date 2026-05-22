@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Validación del XML</h2>
+
+    {% if es_valido %}
+        <p class="ok">El archivo XML es válido según el esquema XSD.</p>
+    {% else %}
+        <p class="error">El archivo XML no es válido.</p>
+
+        <ul>
+            {% for error in errores %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
+
+{% endblock %}

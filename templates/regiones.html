@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Regiones</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID Región</th>
+                <th>Nombre de la región</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for region in regiones %}
+            <tr>
+                <td>{{ region.region_id }}</td>
+                <td>{{ region.region_name }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

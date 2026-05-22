@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Cargos</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Cargo</th>
+        <th>Salario mínimo</th>
+        <th>Salario máximo</th>
+    </tr>
+
+    {% for j in jobs %}
+    <tr>
+        <td>{{ j.job_id }}</td>
+        <td>{{ j.job_title }}</td>
+        <td>{{ j.min_salary }}</td>
+        <td>{{ j.max_salary }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

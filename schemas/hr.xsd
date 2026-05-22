@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="recursos_humanos">
+    <xs:complexType>
+      <xs:sequence>
+
+        <xs:element name="regions">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="region" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="region_name" type="xs:string"/>
+                  </xs:sequence>
+                  <xs:attribute name="region_id" type="xs:positiveInteger" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="countries">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="country" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="country_name" type="xs:string"/>
+                    <xs:element name="region_id" type="xs:positiveInteger"/>
+                  </xs:sequence>
+                  <xs:attribute name="country_id" type="xs:string" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="locations">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="location" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="street_address" type="xs:string"/>
+                    <xs:element name="postal_code" type="xs:string"/>
+                    <xs:element name="city" type="xs:string"/>
+                    <xs:element name="state_province" type="xs:string"/>
+                    <xs:element name="country_id" type="xs:string"/>
+                  </xs:sequence>
+                  <xs:attribute name="location_id" type="xs:positiveInteger" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="jobs">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="job" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="job_title" type="xs:string"/>
+                    <xs:element name="min_salary" type="xs:decimal"/>
+                    <xs:element name="max_salary" type="xs:decimal"/>
+                  </xs:sequence>
+                  <xs:attribute name="job_id" type="xs:string" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="departments">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="department" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="department_name" type="xs:string"/>
+                    <xs:element name="manager_id" type="xs:positiveInteger"/>
+                    <xs:element name="location_id" type="xs:positiveInteger"/>
+                  </xs:sequence>
+                  <xs:attribute name="department_id" type="xs:positiveInteger" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="employees">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="employee" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="first_name" type="xs:string"/>
+                    <xs:element name="last_name" type="xs:string"/>
+                    <xs:element name="email" type="xs:string"/>
+                    <xs:element name="phone_number" type="xs:string"/>
+                    <xs:element name="hire_date" type="xs:date"/>
+                    <xs:element name="job_id" type="xs:string"/>
+                    <xs:element name="salary" type="xs:decimal"/>
+                    <xs:element name="commission_pct" type="xs:decimal"/>
+                    <xs:element name="manager_id" minOccurs="0" type="xs:positiveInteger"/>
+                    <xs:element name="department_id" type="xs:positiveInteger"/>
+                  </xs:sequence>
+                  <xs:attribute name="employee_id" type="xs:positiveInteger" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="job_history">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="history" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="employee_id" type="xs:positiveInteger"/>
+                    <xs:element name="start_date" type="xs:date"/>
+                    <xs:element name="end_date" type="xs:date"/>
+                    <xs:element name="job_id" type="xs:string"/>
+                    <xs:element name="department_id" type="xs:positiveInteger"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

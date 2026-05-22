@@ -1,0 +1,55 @@
+{% extends "base.html" %} 
+
+{% block content %}
+
+<div class="card">
+    <h2>Consultas XPath</h2>
+
+    <p><strong>Total de regiones:</strong> {{ total_regiones }}</p>
+    <p><strong>Total de países:</strong> {{ total_paises }}</p>
+    <p><strong>Total de ubicaciones:</strong> {{ total_ubicaciones }}</p>
+    <p><strong>Total de trabajos:</strong> {{ total_trabajos }}</p>
+    <p><strong>Total de departamentos:</strong> {{ total_departamentos }}</p>
+    <p><strong>Total de empleados:</strong> {{ total_empleados }}</p>
+</div>
+
+<div class="card">
+    <h3>Empleados del departamento 60</h3>
+
+    <p>Consulta usada:</p>
+    <code>//employee[department_id='60']</code>
+
+    <ul>
+        {% for empleado in empleados_departamento_60 %}
+            <li>{{ empleado }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h3>Países de la región 1</h3>
+
+    <p>Consulta usada:</p>
+    <code>//country[region_id='1']/country_name/text()</code>
+
+    <ul>
+        {% for pais in paises_region_1 %}
+            <li>{{ pais }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h3>Empleados con salario mayor a 10000</h3>
+
+    <p>Consulta usada:</p>
+    <code>//employee[salary &gt; 10000]</code>
+
+    <ul>
+        {% for empleado in empleados_salario_alto %}
+            <li>{{ empleado }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}

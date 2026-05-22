@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Ubicaciones</h2>
+
+<table border="1" cellpadding="8">
+
+    <tr>
+        <th>ID</th>
+        <th>Dirección</th>
+        <th>Ciudad</th>
+        <th>Código Postal</th>
+        <th>País</th>
+    </tr>
+
+    {% for l in ubicaciones %}
+    <tr>
+        <td>{{ l.location_id }}</td>
+        <td>{{ l.street_address }}</td>
+        <td>{{ l.city }}</td>
+        <td>{{ l.postal_code }}</td>
+        <td>{{ l.country_id }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

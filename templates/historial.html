@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Historial Laboral</h2>
+
+<table border="1" cellpadding="8">
+
+    <tr>
+        <th>Empleado</th>
+        <th>Inicio</th>
+        <th>Fin</th>
+        <th>Cargo</th>
+        <th>Departamento</th>
+    </tr>
+
+    {% for h in historial %}
+    <tr>
+        <td>{{ h.employee_id }}</td>
+        <td>{{ h.start_date }}</td>
+        <td>{{ h.end_date }}</td>
+        <td>{{ h.job_id }}</td>
+        <td>{{ h.department_id }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

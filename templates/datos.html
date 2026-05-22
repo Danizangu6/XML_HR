@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Datos completos del XML</h2>
+
+    <p>
+        Esta sección muestra la información principal almacenada
+        en el archivo <strong>hr.xml</strong>.
+    </p>
+</div>
+
+<!-- ========================= -->
+<!-- REGIONES -->
+<!-- ========================= -->
+
+<div class="card">
+
+    <h3>Regiones</h3>
+
+    <table>
+        <tr>
+            <th>ID Región</th>
+            <th>Nombre</th>
+        </tr>
+
+        {% for region in regiones %}
+        <tr>
+            <td>{{ region.region_id }}</td>
+            <td>{{ region.region_name }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<!-- ========================= -->
+<!-- PAISES -->
+<!-- ========================= -->
+
+<div class="card">
+
+    <h3>Países</h3>
+
+    <table>
+        <tr>
+            <th>ID País</th>
+            <th>Nombre</th>
+            <th>ID Región</th>
+        </tr>
+
+        {% for pais in paises %}
+        <tr>
+            <td>{{ pais.country_id }}</td>
+            <td>{{ pais.country_name }}</td>
+            <td>{{ pais.region_id }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<!-- ========================= -->
+<!-- UBICACIONES -->
+<!-- ========================= -->
+
+<div class="card">
+
+    <h3>Ubicaciones</h3>
+
+    <table>
+        <tr>
+            <th>ID Ubicación</th>
+            <th>Dirección</th>
+            <th>Código Postal</th>
+            <th>Ciudad</th>
+            <th>Provincia / Estado</th>
+            <th>ID País</th>
+        </tr>
+
+        {% for ubicacion in ubicaciones %}
+        <tr>
+            <td>{{ ubicacion.location_id }}</td>
+            <td>{{ ubicacion.street_address }}</td>
+            <td>{{ ubicacion.postal_code }}</td>
+            <td>{{ ubicacion.city }}</td>
+            <td>{{ ubicacion.state_province }}</td>
+            <td>{{ ubicacion.country_id }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<!-- ========================= -->
+<!-- TRABAJOS -->
+<!-- ========================= -->
+
+<div class="card">
+
+    <h3>Trabajos / Cargos</h3>
+
+    <table>
+        <tr>
+            <th>ID Trabajo</th>
+            <th>Cargo</th>
+            <th>Salario mínimo</th>
+            <th>Salario máximo</th>
+        </tr>
+
+        {% for trabajo in trabajos %}
+        <tr>
+            <td>{{ trabajo.job_id }}</td>
+            <td>{{ trabajo.job_title }}</td>
+            <td>{{ trabajo.min_salary }}</td>
+            <td>{{ trabajo.max_salary }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<!-- ========================= -->
+<!-- DEPARTAMENTOS -->
+<!-- ========================= -->
+
+<div class="card">
+
+    <h3>Departamentos</h3>
+
+    <table>
+        <tr>
+            <th>ID Departamento</th>
+            <th>Nombre</th>
+            <th>ID Manager</th>
+            <th>ID Ubicación</th>
+        </tr>
+
+        {% for departamento in departamentos %}
+        <tr>
+            <td>{{ departamento.department_id }}</td>
+            <td>{{ departamento.department_name }}</td>
+            <td>{{ departamento.manager_id }}</td>
+            <td>{{ departamento.location_id }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<!-- ========================= -->
+<!-- EMPLEADOS -->
+<!-- ========================= -->
+
+<div class="card">
+
+    <h3>Empleados</h3>
+
+    <table>
+        <tr>
+            <th>ID Empleado</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Fecha contratación</th>
+            <th>ID Trabajo</th>
+            <th>Salario</th>
+            <th>Comisión</th>
+            <th>ID Manager</th>
+            <th>ID Departamento</th>
+        </tr>
+
+        {% for empleado in empleados %}
+        <tr>
+            <td>{{ empleado.employee_id }}</td>
+            <td>{{ empleado.first_name }}</td>
+            <td>{{ empleado.last_name }}</td>
+            <td>{{ empleado.email }}</td>
+            <td>{{ empleado.phone_number }}</td>
+            <td>{{ empleado.hire_date }}</td>
+            <td>{{ empleado.job_id }}</td>
+            <td>{{ empleado.salary }}</td>
+            <td>{{ empleado.commission_pct }}</td>
+            <td>{{ empleado.manager_id }}</td>
+            <td>{{ empleado.department_id }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<!-- ========================= -->
+<!-- HISTORIAL -->
+<!-- ========================= -->
+
+<div class="card">
+
+    <h3>Historial Laboral</h3>
+
+    <table>
+        <tr>
+            <th>ID Empleado</th>
+            <th>Fecha Inicio</th>
+            <th>Fecha Fin</th>
+            <th>ID Trabajo</th>
+            <th>ID Departamento</th>
+        </tr>
+
+        {% for item in historial %}
+        <tr>
+            <td>{{ item.employee_id }}</td>
+            <td>{{ item.start_date }}</td>
+            <td>{{ item.end_date }}</td>
+            <td>{{ item.job_id }}</td>
+            <td>{{ item.department_id }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

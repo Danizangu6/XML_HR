@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Departamentos</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Manager ID</th>
+        <th>ID Ubicación</th>
+    </tr>
+
+    {% for d in departamentos %}
+    <tr>
+        <td>{{ d.department_id }}</td>
+        <td>{{ d.department_name }}</td>
+        <td>{{ d.manager_id }}</td>
+        <td>{{ d.location_id }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

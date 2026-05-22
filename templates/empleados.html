@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Empleados</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Cargo</th>
+        <th>Salario</th>
+        <th>Departamento</th>
+    </tr>
+
+    {% for e in empleados %}
+    <tr>
+        <td>{{ e.employee_id }}</td>
+        <td>{{ e.first_name }} {{ e.last_name }}</td>
+        <td>{{ e.email }}</td>
+        <td>{{ e.job_title }}</td>
+        <td>{{ e.salary }}</td>
+        <td>{{ e.department_id }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
