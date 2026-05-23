@@ -200,9 +200,16 @@ def empleados():
 
     xml_doc = cargar_xml()
 
+    job_titles = {
+        job.get("job_id"): job.findtext("job_title")
+        for job in xml_doc.xpath("//job")
+    }
+
     empleados = []
 
     for employee in xml_doc.xpath("//employee"):
+
+        job_id = employee.findtext("job_id")
 
         empleados.append({
             "employee_id": employee.get("employee_id"),
@@ -211,7 +218,8 @@ def empleados():
             "email": employee.findtext("email"),
             "phone_number": employee.findtext("phone_number"),
             "hire_date": employee.findtext("hire_date"),
-            "job_id": employee.findtext("job_id"),
+            "job_id": job_id,
+            "job_title": job_titles.get(job_id, job_id),
             "salary": employee.findtext("salary"),
             "commission_pct": employee.findtext("commission_pct"),
             "manager_id": employee.findtext("manager_id"),
